@@ -46,14 +46,6 @@ export function TecnologiaPageClient() {
           <div>
           <p className="mb-5 text-sm font-bold uppercase tracking-[0.2em] dark:text-primary" style={{ fontFamily: "'DM Mono', monospace" }}>{t("nav.technology")} · Web3Wasi</p>
           <h1 className="max-w-4xl font-sans text-5xl font-bold md:text-7xl">{t("technologyPage.title")}</h1>
-          <dl className="mt-8 grid max-w-4xl gap-4 md:grid-cols-2">
-            {(["web3", "wasi"] as const).map((term) => (
-              <div key={term} className="border-l-4 border-[#0051A2] pl-4">
-                <dt className="font-bold">{t(`technologyPage.${term}.title`)}</dt>
-                <dd className="mt-1 leading-relaxed">{t(`technologyPage.${term}.description`)}</dd>
-              </div>
-            ))}
-          </dl>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed">{t("technologyPage.intro")}</p>
           <nav aria-label={t("technologyPage.sections")} className="mt-10 flex flex-wrap gap-3">
             {sections.map(({ key }) => <a key={key} href={`#${key}`} className="border border-current px-5 py-3 font-bold transition-colors hover:bg-[#0051A2] hover:text-white dark:hover:bg-primary dark:hover:text-primary-foreground">{t(`technologyPage.${key}.title`)}</a>)}
@@ -76,7 +68,7 @@ export function TecnologiaPageClient() {
                 <img src={image} alt={imageAlt} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
               </div>
             </div>
-            <div>
+            <div className="md:flex md:flex-col md:justify-center">
               <p className="max-w-2xl text-lg leading-relaxed">{t(`technologyPage.${key}.description`)}</p>
               {key === "education" && <dl className="mt-6 grid gap-4 sm:grid-cols-2">{educationTopics.map((topic) => <div key={topic} className="border-l-4 border-[#99CC33] py-2 pl-4"><dt className="font-semibold">{t(`technologyPage.educationTopics.${topic}.title`)}</dt><dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`technologyPage.educationTopics.${topic}.description`)}</dd></div>)}</dl>}
               <div className="mt-8 flex flex-wrap gap-3">

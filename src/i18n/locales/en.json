@@ -1,14 +1,6 @@
 {
   "technologyPage": {
     "title": "Web3Wasi",
-    "web3": {
-      "title": "Web3",
-      "description": "Web3 (or Web 3.0) is the next evolution of the internet, seeking to decentralize control of data, applications, and digital ownership."
-    },
-    "wasi": {
-      "title": "Wasi",
-      "description": "The Quechua word wasi means house, home, dwelling, or refuge."
-    },
     "intro": "Web3Wasi is a Platohedro space where we explore digital technologies through a community-based, critical, and creative lens. Here we research, learn, and experiment together to imagine new ways to use, understand, and build technologies in relation to our communities and territories.",
     "sections": "Explore our areas",
     "content": {
@@ -218,11 +210,7 @@
         "description": "Spaces, equipment and connectivity to support creativity, gatherings and community projects."
       }
     ],
-    "reserve": "Reserve studio time",
-    "stats": {
-      "value": "340+",
-      "label": "Lab sessions / month"
-    }
+    "reserve": "Reserve studio time"
   },
   "shop": {
     "label": "Shop & Gallery",

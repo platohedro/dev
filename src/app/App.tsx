@@ -885,10 +885,7 @@ export default function App({ initialPage = "home" }: { initialPage?: "home" | "
                 className="w-full h-full object-cover"
               />
             </div>
-            <div className="absolute -bottom-5 -left-5 bg-[#0051A2] text-white px-6 py-4 hidden md:block">
-              <div className="text-2xl font-bold" style={{ fontFamily: "'DM Serif Display', serif" }}>340+</div>
-              <div className="text-xs mt-0.5" style={{ fontFamily: "'DM Mono', monospace" }}>Sesiones en lab / mes</div>
-            </div>
+            <div className="absolute -bottom-5 -left-5 h-[82px] w-[200px] bg-[#0051A2] hidden md:block" aria-hidden="true" />
           </div>
         </div>
       </section>

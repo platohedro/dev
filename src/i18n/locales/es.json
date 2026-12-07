@@ -1,23 +1,15 @@
 {
   "technologyPage": {
     "title": "Web3Wasi",
-    "web3": {
-      "title": "Web3",
-      "description": "La Web3 (o Web 3.0) es la siguiente evolución de internet que busca descentralizar el control de los datos, las aplicaciones y la propiedad digital."
-    },
-    "wasi": {
-      "title": "Wasi",
-      "description": "La palabra wasi en quechua significa casa, hogar, morada o refugio."
-    },
     "intro": "Web3Wasi es un espacio de Platohedro donde exploramos las tecnologías digitales desde una mirada comunitaria, crítica y creativa. Aquí investigamos, aprendemos y experimentamos juntxs para imaginar nuevas formas de usar, comprender y construir tecnologías en relación con nuestras comunidades y territorios.",
     "sections": "Explora nuestros ejes",
     "content": {
       "title": "Contenidos",
-      "description": "Conversaciones e ideas para explorar la tecnología. Escucha conversaciones, entrevistas y encuentros sobre tecnología, cultura y comunidad. También puedes explorar nuestra bitácora y conocer las ideas, preguntas y procesos que surgen en Web3Wasi."
+      "description": "Contamos nuestras historias con nuestras propias voces. Creamos videos, sonidos y piezas digitales desde la comunidad, con herramientas libres y licencias abiertas, para que se puedan compartir, remezclar y seguir creciendo."
     },
     "education": {
       "title": "Educación",
-      "description": "En Web3 EsCool aprendemos sobre tecnologías como blockchain y Web3 de una manera cercana, crítica y comunitaria. Partimos de preguntas y experiencias cotidianas para entender cómo estas herramientas pueden relacionarse con nuestros territorios, comunidades y formas de organizarnos."
+      "description": "Aprendemos haciendo, preguntando y equivocándonos juntxs. Mezclamos arte y tecnología para explorar sin miedo, con software libre, hardware abierto y conocimiento compartido."
     },
     "infrastructure": {
       "title": "Infraestructura",
@@ -218,11 +210,7 @@
         "description": "Espacios, equipos y conectividad para apoyar la creación, el encuentro y el desarrollo de proyectos comunitarios."
       }
     ],
-    "reserve": "Reservar tiempo en estudio",
-    "stats": {
-      "value": "340+",
-      "label": "Sesiones en lab / mes"
-    }
+    "reserve": "Reservar tiempo en estudio"
   },
   "shop": {
     "label": "Tienda y Galería",
