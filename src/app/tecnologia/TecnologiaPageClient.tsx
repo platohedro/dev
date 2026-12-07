@@ -68,7 +68,7 @@ export function TecnologiaPageClient() {
                 <img src={image} alt={imageAlt} loading="lazy" decoding="async" className="aspect-[4/3] w-full object-cover" />
               </div>
             </div>
-            <div>
+            <div className="md:flex md:flex-col md:justify-center">
               <p className="max-w-2xl text-lg leading-relaxed">{t(`technologyPage.${key}.description`)}</p>
               {key === "education" && <dl className="mt-6 grid gap-4 sm:grid-cols-2">{educationTopics.map((topic) => <div key={topic} className="border-l-4 border-[#99CC33] py-2 pl-4"><dt className="font-semibold">{t(`technologyPage.educationTopics.${topic}.title`)}</dt><dd className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`technologyPage.educationTopics.${topic}.description`)}</dd></div>)}</dl>}
               <div className="mt-8 flex flex-wrap gap-3">
