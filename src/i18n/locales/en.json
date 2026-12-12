@@ -170,23 +170,6 @@
       ],
       "apply": "Apply now"
     },
-    "types": [
-      {
-        "title": "Artistic Residency",
-        "tag": "3 weeks",
-        "description": "Artistic creation and experimentation in dialogue with Platohedro’s communities."
-      },
-      {
-        "title": "Research Residency",
-        "tag": "4 weeks",
-        "description": "Research into artistic practices, territory, and critical thinking through shared knowledge."
-      },
-      {
-        "title": "Technology Residency",
-        "tag": "8 weeks",
-        "description": "Exploring art, technology, and open knowledge through collective learning and experimentation."
-      }
-    ],
     "learnMore": "Learn more"
   },
   "technology": {
@@ -515,8 +498,13 @@
   "residenciasPage": {
     "hero": {
       "eyebrow": "Artistic residencies, research, creation",
-      "title": "Art and thought",
-      "subtitle": "A program connecting creation, research, critical thought and experimentation from Medellín, bringing together artists, researchers, communities, knowledge and territories."
+      "title": "ART AND THOUGHT",
+      "paragraphs": [
+        "Based in Medellín, the program brings together creation, research, critical thought and experimentation, fostering encounters among artists, researchers and communities across different territories and ways of knowing.",
+        "You are free to choose the theme and approach of your proposal. We welcome artistic, research, technological, educational, place-based, community and interdisciplinary initiatives, as well as other forms of creation, experimentation and knowledge production.",
+        "We are especially interested in proposals that encourage dialogue, the exchange of knowledge and the exploration of new questions, practices and relationships with the places we inhabit.",
+        "Proposals need not fit a particular discipline or theme. We value diverse perspectives, methods and languages, as well as the opportunities to meet, collaborate and share knowledge that can emerge during the residencies."
+      ]
     },
     "practice": {
       "title": "A situated practice",
@@ -528,24 +516,33 @@
       "experimentation": { "title": "Experimentation", "text": "Open and critical processes" }
     },
     "map": {
+      "year2025": "2025 · 15 artists and knowledge holders in residence",
+      "year2026": "2026 · 19 artists in residence",
       "eyebrow": "2014 — present",
       "title": "Platohedro residents map",
       "subtitle": "Each point brings together the people who have completed a residency, grouped by their country of nationality.",
       "empty": "The map will appear once residents are published from the admin directory.",
       "loadError": "Residents could not be loaded. Check that the Supabase migrations have been applied."
     },
+    "introduction": {
+      "title": "Platohedro Residencies",
+      "eyebrow": "Art, technology and research",
+      "text": "Platohedro’s artist residencies offer a space for exchange for artists, researchers, curators, writers, cultural organizers, digital nomads and other creators looking to develop projects, conduct research or simply experience Medellín from a local perspective."
+    },
     "modalities": {
       "title": "Residency options",
+      "description": "All three options welcome proposals in art, research, technology and other fields. They differ in how you take part, how your stay is funded and how you work with Platohedro.",
       "eyebrow": "",
-      "open": { "title": "Open residencies", "text": "Self-managed spaces for artists, researchers, creators and digital nomads developing research, creation or exchange processes in Medellín." },
-      "support": { "title": "Residencies with third-party support", "text": "Support for people with external funding or seeking grants, mobility funds and cultural cooperation programs." },
-      "calls": { "title": "Residencies through open calls", "text": "Processes connected to Platohedro projects and calls, and to our research, creation and territorial work." }
+      "open": { "title": "Open residencies for Colombian and international participants", "text": "Residents organize and cover the cost of their stay in Medellín. Dates are agreed with Platohedro." },
+      "support": { "title": "Residencies with third-party support", "text": "For people who have external funding or are seeking support through grants, mobility funds or partner institutions." },
+      "calls": { "title": "Residencies linked to projects and calls for applications", "text": "Participants join Platohedro projects through calls for applications, invitations or collaborations." }
     },
     "sections": {
-      "projects": { "title": "Projects", "text": "Creation and research processes connecting art, critical thought, territories and communities.", "imageAlt": "Platohedro collective creation and research process" },
-      "residencies": { "title": "Residencies", "text": "Spaces of exchange for artists, researchers and other creators who want to inhabit Medellín from a situated perspective.", "imageAlt": "Artists sharing during a Platohedro residency" }
+      "projects": { "title": "Projects", "text": "Creation and research processes connecting art, critical thought, territories and communities.", "imageAlt": "Group gathered outdoors during a collective creative activity" },
+      "residencies": { "title": "Residencies", "text": "Spaces of exchange for artists, researchers and other creators who want to inhabit Medellín from a situated perspective.", "imageAlt": "Participant photographing the landscape of Medellín" }
     },
     "house": {
+      "during": "During your stay you can:",
       "title": "Casa Platohedro",
       "description": "The residency takes place at Casa Platohedro, a community and cultural space in Buenos Aires, Medellín, close to the city center and with easy access to public transportation. More than accommodation, we propose an experience of exchange, collaboration and creation.",
       "imageAlt": "Casa Platohedro, a community and cultural space in Medellín",

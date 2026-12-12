@@ -742,5 +742,41 @@
     "path": "/media/2026/09/photo_4992511006559284941_y.jpg",
     "bytes": 195870,
     "sha256": "db79e41c696c79658d2cdc7f6f2579c449f90c075e129e225557dab7e4395b37"
+  },
+  {
+    "source": "/media/clemence-vazard.webp",
+    "path": "/media/clemence-vazard.webp",
+    "bytes": 118520,
+    "sha256": "aab7ad75e0bc85ea71d7e8a0313aeb1bc55b1cdb58f64f6c87775ccfb5f270de"
+  },
+  {
+    "source": "/media/fachada-casa-platohedro.webp",
+    "path": "/media/fachada-casa-platohedro.webp",
+    "bytes": 79346,
+    "sha256": "d2e69b2359940997175e956f5e69d0b9a4c5a2b3bb2d29320c729193ea5087cf"
+  },
+  {
+    "source": "/media/juntxs-iii.webp",
+    "path": "/media/juntxs-iii.webp",
+    "bytes": 58960,
+    "sha256": "1a88f2de6c3db2b916c62622135b60807d39ec4ad6fc310df24476484089d498"
+  },
+  {
+    "source": "/media/proyectos-arte.webp",
+    "path": "/media/proyectos-arte.webp",
+    "bytes": 172744,
+    "sha256": "fa10f92d20553e64dda9a89a531c36b9b20dc5c58200b2f2090ad5dcc6637046"
+  },
+  {
+    "source": "/media/residencia-abierta.webp",
+    "path": "/media/residencia-abierta.webp",
+    "bytes": 26336,
+    "sha256": "55538b02d6df033c571d51b838b2c188edc0d8308d79c4330cd757eef6134b99"
+  },
+  {
+    "source": "/media/residencias-medellin.webp",
+    "path": "/media/residencias-medellin.webp",
+    "bytes": 247886,
+    "sha256": "a960c1ac5325c5dfa131ad27a8e16d20711e8a5b2cf46069f129ca68bdc9bd85"
   }
 ]

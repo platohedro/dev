@@ -38,35 +38,53 @@ export function ResidenciasPageClient({ residents, loadError }: { residents: Res
         <div className="mx-auto max-w-7xl">
           <p className="mb-4 text-xs font-bold tracking-[.2em] text-[#99CC33] uppercase">{t("residenciasPage.hero.eyebrow")}</p>
           <h1 className="max-w-4xl text-5xl font-bold md:text-7xl">{t("residenciasPage.hero.title")}</h1>
-          <p className="mt-7 max-w-3xl text-xl text-white/80">{t("residenciasPage.hero.subtitle")}</p>
+          <div className="mt-7 max-w-3xl space-y-5 text-xl text-white/80">
+            {(t("residenciasPage.hero.paragraphs", { returnObjects: true }) as string[]).map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-2 md:px-10">
-        <div>
-          <h2 className="text-3xl font-bold">{t("residenciasPage.practice.title")}</h2>
-          <p className="mt-5 leading-relaxed text-muted-foreground">{t("residenciasPage.practice.description")}</p>
-        </div>
-      </section>
-
-      <section id="residencias" className="bg-[#99CC33] px-6 py-16 md:px-10">
-        <div className="mx-auto max-w-7xl">
-          <p className="text-xs font-bold tracking-widest text-[#0051A2] uppercase">{t("residenciasPage.modalities.eyebrow")}</p>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            <Article href="/proyectos" title={t("residenciasPage.sections.projects.title")} text={t("residenciasPage.sections.projects.text")} image="/media/2026/09/IMG_20240814_193747.jpg" imageAlt={t("residenciasPage.sections.projects.imageAlt")} />
-            <Article href="#modalidades" title={t("residenciasPage.sections.residencies.title")} text={t("residenciasPage.sections.residencies.text")} image="/media/2026/09/4-1.jpg" imageAlt={t("residenciasPage.sections.residencies.imageAlt")} />
+      <section id="residencias" className="bg-background px-6 py-16 dark:bg-[#99CC33] dark:text-[#003d7a] md:px-10">
+        <div className="mx-auto grid max-w-7xl items-start gap-8 lg:grid-cols-[1fr_2fr]">
+          <div>
+            <h2 className="text-3xl font-bold">{t("residenciasPage.practice.title")}</h2>
+            <p className="mt-5 leading-relaxed text-muted-foreground dark:text-[#003d7a]">{t("residenciasPage.practice.description")}</p>
+          </div>
+          <div className="grid gap-5 md:grid-cols-2">
+            <Article href="/proyectos" title={t("residenciasPage.sections.projects.title")} text={t("residenciasPage.sections.projects.text")} image="/media/proyectos-arte.webp" imageAlt={t("residenciasPage.sections.projects.imageAlt")} />
+            <Article href="#modalidades" title={t("residenciasPage.sections.residencies.title")} text={t("residenciasPage.sections.residencies.text")} image="/media/residencias-medellin.webp" imageAlt={t("residenciasPage.sections.residencies.imageAlt")} />
           </div>
         </div>
       </section>
 
       <section id="modalidades" aria-labelledby="modalidades-title" className="scroll-mt-24 bg-[#99CC33] px-6 py-16 md:px-10">
         <div className="mx-auto max-w-7xl">
-          <h2 id="modalidades-title" className="text-3xl font-bold text-[#0051A2]">{t("residenciasPage.modalities.title")}</h2>
+          <header className="mb-12 bg-[#003d7a] p-6 text-white md:p-10">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#99CC33]">{t("residenciasPage.introduction.eyebrow")}</p>
+            <h2 id="modalidades-title" className="mt-3 text-4xl font-bold">{t("residenciasPage.introduction.title")}</h2>
+            <p className="mt-4 max-w-3xl leading-relaxed">{t("residenciasPage.introduction.text")}</p>
+          </header>
+          <h2 className="text-3xl font-bold text-[#0051A2]">{t("residenciasPage.modalities.title")}</h2>
+          <p className="mt-4 max-w-3xl leading-relaxed text-[#003d7a]">{t("residenciasPage.modalities.description")}</p>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
-            <Article href="/residencias/residencia-artistica" title={t("residenciasPage.modalities.open.title")} text={t("residenciasPage.modalities.open.text")} image="/media/2025/07/on.jpg" imageAlt={t("residenciasPage.modalities.open.title")} />
-            <Article href="/residencias/residencia-de-investigacion" title={t("residenciasPage.modalities.support.title")} text={t("residenciasPage.modalities.support.text")} image="/media/2025/07/IMG_4154-1024x768-1.jpg" imageAlt={t("residenciasPage.modalities.support.title")} />
-            <Article href="/residencias/residencia-tecnologica" title={t("residenciasPage.modalities.calls.title")} text={t("residenciasPage.modalities.calls.text")} image="/media/2025/07/Lokakarya_Squaresynth_01.jpg" imageAlt={t("residenciasPage.modalities.calls.title")} />
+            <Article href="/residencias/residencia-artistica" title={t("residenciasPage.modalities.open.title")} text={t("residenciasPage.modalities.open.text")} image="/media/residencia-abierta.webp" imageAlt={t("residenciasPage.modalities.open.title")} />
+            <Article href="/residencias/residencia-de-investigacion" title={t("residenciasPage.modalities.support.title")} text={t("residenciasPage.modalities.support.text")} image="/media/clemence-vazard.webp" imageAlt={t("residenciasPage.modalities.support.title")} />
+            <Article href="/residencias/residencia-tecnologica" title={t("residenciasPage.modalities.calls.title")} text={t("residenciasPage.modalities.calls.text")} image="/media/juntxs-iii.webp" imageAlt={t("residenciasPage.modalities.calls.title")} />
           </div>
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-2 md:px-10 md:py-24">
+        <img src="/media/fachada-casa-platohedro.webp" alt={t("residenciasPage.house.imageAlt")} className="mx-auto h-auto w-full max-w-sm self-center" />
+        <div>
+          <h2 className="text-3xl font-bold">{t("residenciasPage.house.title")}</h2>
+          <p className="mt-5 leading-relaxed text-muted-foreground">{t("residenciasPage.house.description")}</p>
+          <p className="mt-6 font-bold">{t("residenciasPage.house.during")}</p>
+          <ul className="mt-3 grid gap-3 text-sm leading-relaxed text-muted-foreground">
+            {(t("residenciasPage.house.activities", { returnObjects: true }) as string[]).map((activity) => <li key={activity} className="border-l-2 border-[#99CC33] pl-4">{activity}</li>)}
+          </ul>
         </div>
       </section>
 
@@ -75,6 +93,7 @@ export function ResidenciasPageClient({ residents, loadError }: { residents: Res
           <p className="text-xs font-bold tracking-[.2em] text-[#99CC33] uppercase">{t("residenciasPage.map.eyebrow")}</p>
           <h2 className="mt-2 text-4xl font-bold md:text-5xl">{t("residenciasPage.map.title")}</h2>
           <p className="mt-4 max-w-2xl text-white/75">{t("residenciasPage.map.subtitle")}</p>
+          <p className="mt-4">{t("residenciasPage.map.year2025")}<br />{t("residenciasPage.map.year2026")}</p>
           <div className="mt-9">
             {loadError ? (
               <div className="border border-[#FF46A2]/60 bg-[#FF46A2]/15 p-8 text-white">{t("residenciasPage.map.loadError")}</div>
@@ -85,17 +104,6 @@ export function ResidenciasPageClient({ residents, loadError }: { residents: Res
             )}
           </div>
           <ResidentsDirectory residents={residents} />
-        </div>
-      </section>
-
-      <section className="mx-auto grid max-w-7xl gap-10 px-6 py-16 md:grid-cols-2 md:px-10 md:py-24">
-        <img src="/media/2022/03/casabierta.gif" alt={t("residenciasPage.house.imageAlt")} className="h-full min-h-80 w-full object-cover" />
-        <div>
-          <h2 className="text-3xl font-bold">{t("residenciasPage.house.title")}</h2>
-          <p className="mt-5 leading-relaxed text-muted-foreground">{t("residenciasPage.house.description")}</p>
-          <ul className="mt-6 grid gap-3 text-sm leading-relaxed text-muted-foreground">
-            {(t("residenciasPage.house.activities", { returnObjects: true }) as string[]).map((activity) => <li key={activity} className="border-l-2 border-[#99CC33] pl-4">{activity}</li>)}
-          </ul>
         </div>
       </section>
 
@@ -141,7 +149,7 @@ function Article({ href, title, text, image, imageAlt }: { href: string; title: 
       <div className="flex flex-1 flex-col p-6">
         <h3 className="text-xl font-bold text-[#0051A2]">{title}</h3>
         <p className="mt-3 flex-1 text-sm text-[#003d7a]/75">{text}</p>
-        <span className="mt-5 inline-flex items-center gap-1 text-sm font-bold text-[#0051A2] group-hover:text-[#FF46A2]">Conocer modalidad <ArrowUpRight size={15} /></span>
+        <ArrowUpRight aria-hidden="true" size={18} className="mt-5 text-[#0051A2]" />
       </div>
     </a>
   );
