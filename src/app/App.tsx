@@ -333,7 +333,11 @@ export default function App({ initialPage = "home" }: { initialPage?: "home" | "
     stats: Array<{ value: string; label: string }>;
     apply: string;
   };
-  const residencyTypes = (t("residencies.types", { returnObjects: true }) as Array<{ title: string; tag: string; description: string }>).map((res, index) => ({ ...res, ...residencyTypeAssets[index] }));
+  const residencyTypes = (["open", "support", "calls"] as const).map((key, index) => ({
+    ...residencyTypeAssets[index],
+    title: t(`residenciasPage.modalities.${key}.title`),
+    description: t(`residenciasPage.modalities.${key}.text`),
+  }));
   const techInitiativesData = techInitiatives.map((item, index) => ({
     ...item,
     title: t(`technology.initiatives.${index}.title`),
@@ -818,9 +822,6 @@ export default function App({ initialPage = "home" }: { initialPage?: "home" | "
                 <div className="overflow-hidden aspect-[16/9] bg-[#003d7a] relative">
                   <img src={res.image} alt={res.imageAlt} loading="lazy" decoding="async" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                   <div className="absolute inset-0 bg-[#0051A2]/30" />
-                  <div className="absolute top-3 left-3 px-2 py-0.5 text-xs font-bold bg-[#FF46A2] text-white" style={{ fontFamily: "'DM Mono', monospace" }}>
-                    {res.tag}
-                  </div>
                 </div>
                 <div className="p-5 flex-1 flex flex-col">
                   <h3 className="font-bold mb-2 text-[#0051A2] group-hover:text-[#FF46A2] transition-colors" style={{ fontFamily: "'DM Serif Display', serif" }}>

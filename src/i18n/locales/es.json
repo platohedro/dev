@@ -170,23 +170,6 @@
       ],
       "apply": "Aplicar ahora"
     },
-    "types": [
-      {
-        "title": "Residencia artística",
-        "tag": "3 semanas",
-        "description": "Procesos de creación y experimentación artística en diálogo con las comunidades de Platohedro."
-      },
-      {
-        "title": "Residencia de investigación",
-        "tag": "4 semanas",
-        "description": "Investigación de prácticas artísticas, territorio y pensamiento crítico a través del intercambio de saberes."
-      },
-      {
-        "title": "Residencia tecnológica",
-        "tag": "8 semanas",
-        "description": "Exploración de arte, tecnología y conocimiento libre desde el aprendizaje y la experimentación colectiva."
-      }
-    ],
     "learnMore": "Saber más"
   },
   "technology": {
@@ -473,12 +456,17 @@
   "residenciasPage": {
     "hero": {
       "eyebrow": "Residencias artísticas, investigación, creación",
-      "title": "Arte y pensamiento",
-      "subtitle": "Es un programa que articula creación, investigación, pensamiento crítico y experimentación desde Medellín, conectando artistas, investigadores, comunidades, saberes y territorios."
+      "title": "ARTE Y PENSAMIENTO",
+      "paragraphs": [
+        "Es un programa que articula creación, investigación, pensamiento crítico y experimentación desde Medellín, propiciando encuentros entre artistas, investigadorxs, comunidades, saberes y territorios.",
+        "Las temáticas y enfoques de las propuestas son abiertos y libres. Recibimos iniciativas artísticas, investigativas, tecnológicas, pedagógicas, territoriales, comunitarias e interdisciplinarias, así como otras formas de creación, experimentación y producción de conocimiento.",
+        "Nos interesan especialmente las propuestas que propicien el diálogo, el intercambio de saberes y la exploración de nuevas preguntas, prácticas y relaciones con los contextos que habitamos.",
+        "No es necesario que las propuestas se inscriban en una disciplina o línea temática específica. Valoramos la diversidad de perspectivas, metodologías y lenguajes, así como las posibilidades de encuentro, colaboración e intercambio que puedan surgir durante las residencias."
+      ]
     },
     "practice": {
       "title": "Una práctica situada",
-      "description": "Nos interesa lo que ocurre en los lugares que habitamos, las historias que los atraviesan, las relaciones que construimos con lo humano y lo más que humano y los futuros que podemos imaginar colectivamente."
+      "description": "Nos interesa lo que ocurre en los lugares que habitamos, las historias que los atraviesan, las relaciones que construimos con lo humano y lo más que humano, y los futuros que podemos imaginar colectivamente."
     },
     "cards": {
       "territory": { "title": "Territorio", "text": "Medellín como laboratorio vivo" },
@@ -486,24 +474,33 @@
       "experimentation": { "title": "Experimentación", "text": "Procesos abiertos y críticos" }
     },
     "map": {
+      "year2025": "2025 · 15 artistas y sabedorxs en residencia",
+      "year2026": "2026 · 19 artistas en residencia",
       "eyebrow": "2014 — presente",
       "title": "Mapa de residentes Platohedro",
       "subtitle": "Cada punto reúne a las personas que han realizado una residencia, agrupadas por su país de nacionalidad.",
       "empty": "El mapa aparecerá al publicar residentes desde el directorio administrativo.",
       "loadError": "No fue posible cargar los residentes. Verifica que las migraciones de Supabase estén aplicadas."
     },
+    "introduction": {
+      "title": "Residencias Platohedro",
+      "eyebrow": "Arte, tecnología e investigación",
+      "text": "Las Residencias Artísticas Platohedro son espacios de intercambio para artistas, investigadores, curadores, escritores, gestores culturales, nómadas digitales y otros creadores que buscan desarrollar proyectos, investigar o simplemente habitar Medellín desde una perspectiva situada."
+    },
     "modalities": {
       "title": "Modalidades de residencia",
+      "description": "En las tres modalidades caben propuestas de arte, investigación, tecnología y otros campos. Lo que cambia es cómo se participa, cómo se financia la estancia y cómo se trabaja con Platohedro.",
       "eyebrow": "",
-      "open": { "title": "Residencias abiertas", "text": "Espacios autogestionados para artistas, investigadores, creadores y nómadas digitales que buscan desarrollar procesos de investigación, creación o intercambio en Medellín." },
-      "support": { "title": "Residencias con apoyo de terceros", "text": "Acompañamos a quienes cuentan con financiación externa o desean postular a becas, fondos de movilidad y programas de cooperación cultural." },
-      "calls": { "title": "Residencias por convocatoria", "text": "Procesos vinculados a proyectos y convocatorias de Platohedro, nuestras líneas de investigación, creación y trabajo territorial." }
+      "open": { "title": "Residencias abiertas nacionales e internacionales", "text": "Cada residente organiza y cubre su estancia en Medellín. Las fechas se acuerdan con Platohedro." },
+      "support": { "title": "Residencias con apoyo de terceros", "text": "Para quienes cuentan con financiación externa o buscan apoyo de becas, fondos de movilidad o instituciones aliadas." },
+      "calls": { "title": "Residencias vinculadas a proyectos y convocatorias", "text": "La participación se define mediante convocatorias, invitaciones o colaboraciones en proyectos de Platohedro." }
     },
     "sections": {
-      "projects": { "title": "Proyectos", "text": "Procesos de creación e investigación que conectan arte, pensamiento crítico, territorios y comunidades.", "imageAlt": "Proceso colectivo de creación e investigación de Platohedro" },
-      "residencies": { "title": "Residencias", "text": "Espacios de intercambio para artistas, investigadores y otros creadores que buscan habitar Medellín desde una perspectiva situada.", "imageAlt": "Artistas compartiendo durante una residencia de Platohedro" }
+      "projects": { "title": "Proyectos", "text": "Procesos de creación e investigación que conectan arte, pensamiento crítico, territorios y comunidades.", "imageAlt": "Grupo reunido al aire libre durante una actividad de creación colectiva" },
+      "residencies": { "title": "Residencias", "text": "Espacios de intercambio para artistas, investigadores y otros creadores que buscan habitar Medellín desde una perspectiva situada.", "imageAlt": "Participante fotografiando el paisaje de Medellín" }
     },
     "house": {
+      "during": "Durante la estancia puedes:",
       "title": "Casa Platohedro",
       "description": "La residencia sucede en Casa Platohedro, un espacio comunitario y cultural ubicado en el Barrio Buenos Aires de Medellín, cerca del centro de la ciudad y con fácil acceso a transporte público. Más que alojamiento, proponemos una experiencia de intercambio, articulación y creación.",
       "imageAlt": "Casa Platohedro, espacio comunitario y cultural en Medellín",

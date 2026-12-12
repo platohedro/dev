@@ -53,10 +53,30 @@ for (const slug of ["residencia-artistica", "residencia-de-investigacion", "resi
   assert.ok(residencyDetail.includes(`"${slug}":`), `No existe la modalidad ${slug}`);
 }
 for (const lang of ["es", "en"]) {
-  const { modalities } = JSON.parse(await read(`src/i18n/locales/${lang}.json`)).residenciasPage;
+  const { hero, introduction, modalities, map, house } = JSON.parse(await read(`src/i18n/locales/${lang}.json`)).residenciasPage;
+  assert.ok(introduction.title && introduction.eyebrow && introduction.text);
+  assert.match(map.year2025, /2025.*15/);
+  assert.match(map.year2026, /2026.*19/);
+  assert.ok(house.during && house.activities.length === 10);
+  assert.equal(hero.title, lang === "es" ? "ARTE Y PENSAMIENTO" : "ART AND THOUGHT");
+  assert.equal(hero.paragraphs.length, 4);
+  assert.ok(hero.paragraphs.every((paragraph) => typeof paragraph === "string" && paragraph.trim()));
   assert.ok(modalities.title);
+  assert.ok(modalities.description);
+  if (lang === "es") {
+    assert.deepEqual([modalities.open.title, modalities.support.title, modalities.calls.title], [
+      "Residencias abiertas nacionales e internacionales",
+      "Residencias con apoyo de terceros",
+      "Residencias vinculadas a proyectos y convocatorias",
+    ]);
+  }
   for (const key of ["open", "support", "calls"]) {
     assert.ok(modalities[key].title && modalities[key].text);
   }
 }
 console.log("Residencias OK: navegación a las tres modalidades existentes.");
+for (const page of [residenciesPage, residencyDetail]) {
+  for (const [, image] of page.matchAll(/"(\/media\/[^"]+\.webp)"/g)) await exists(`public${image}`);
+}
+assert.match(residencyDetail, /Clémence Vazard, 2025/);
+assert.match(residencyDetail, /JUNTXS III: Conectadxs por la Montaña, 2026/);
