@@ -2,6 +2,8 @@ import { createHash, randomBytes } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
+import { wompiEnvironment } from "@/lib/wompi";
+
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
@@ -37,8 +39,9 @@ export async function POST(request: NextRequest) {
 
   const privateKey = process.env.WOMPI_PRIVATE_KEY;
   const integritySecret = process.env.WOMPI_INTEGRITY_SECRET;
-  const baseUrl = process.env.WOMPI_API_BASE_URL || "https://api-sandbox.wompi.co/v1";
-  if (!privateKey || !integritySecret) return NextResponse.json({ error: "Wompi recurrente no está configurado." }, { status: 503 });
+  const environment = wompiEnvironment(process.env.WOMPI_PUBLIC_KEY);
+  if (!environment || !privateKey?.startsWith(`prv_${environment.mode}_`) || !integritySecret?.startsWith(`${environment.mode}_integrity_`)) return NextResponse.json({ error: "Revisa el ambiente de las credenciales de Wompi." }, { status: 503 });
+  const baseUrl = environment.apiUrl;
 
   const sourceResponse = await fetch(`${baseUrl}/payment_sources`, {
     method: "POST",

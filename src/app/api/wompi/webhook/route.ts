@@ -3,6 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { isRateLimited } from "@/lib/rate-limit";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
+import { wompiEnvironment } from "@/lib/wompi";
+
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
@@ -39,8 +41,8 @@ export async function POST(request: NextRequest) {
     event = JSON.parse(body) as WompiEvent;
   } catch { return NextResponse.json({ error: "Evento inválido." }, { status: 400 }); }
   if (!verifyEvent(event, secret, request.headers.get("x-event-checksum"))) return NextResponse.json({ error: "Firma inválida." }, { status: 401 });
-  const wompiBaseUrl = process.env.WOMPI_API_BASE_URL ?? "https://sandbox.wompi.co/v1";
-  const expectedEnvironment = wompiBaseUrl.includes("sandbox") ? "test" : "prod";
+  const expectedEnvironment = wompiEnvironment(process.env.WOMPI_PUBLIC_KEY)?.mode;
+  if (!expectedEnvironment || !secret.startsWith(`${expectedEnvironment}_events_`)) return NextResponse.json({ error: "Revisa las credenciales de Wompi." }, { status: 503 });
   if (event.environment && event.environment !== expectedEnvironment) return NextResponse.json({ error: "Ambiente de evento inválido." }, { status: 400 });
   if (event.event !== "transaction.updated" || !event.data?.transaction) return NextResponse.json({ received: true });
 

@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { isRateLimited } from "@/lib/rate-limit";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
+import { wompiEnvironment } from "@/lib/wompi";
+
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
@@ -21,8 +23,9 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   }
 
   const privateKey = process.env.WOMPI_PRIVATE_KEY;
-  const baseUrl = process.env.WOMPI_API_BASE_URL || "https://sandbox.wompi.co/v1";
-  if (!privateKey) return NextResponse.json({ error: "Consulta de Wompi no configurada." }, { status: 503 });
+  const environment = wompiEnvironment(process.env.WOMPI_PUBLIC_KEY);
+  if (!environment || !privateKey?.startsWith(`prv_${environment.mode}_`)) return NextResponse.json({ error: "Revisa el ambiente de las credenciales de Wompi." }, { status: 503 });
+  const baseUrl = environment.apiUrl;
 
   const supabase = createSupabaseAdminClient();
   const { data: order, error: orderError } = await supabase

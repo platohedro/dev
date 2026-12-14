@@ -2,6 +2,8 @@ import { createHash } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
+import { wompiEnvironment } from "@/lib/wompi";
+
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
@@ -15,8 +17,9 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
   if (!subscription) return NextResponse.json({ error: "Suscripción no encontrada." }, { status: 404 });
   if (subscription.status === "cancelled") return NextResponse.json({ cancelled: true });
   const privateKey = process.env.WOMPI_PRIVATE_KEY;
-  const baseUrl = process.env.WOMPI_API_BASE_URL || "https://api-sandbox.wompi.co/v1";
-  if (!privateKey) return NextResponse.json({ error: "Wompi no está configurado." }, { status: 503 });
+  const environment = wompiEnvironment(process.env.WOMPI_PUBLIC_KEY);
+  if (!environment || !privateKey?.startsWith(`prv_${environment.mode}_`)) return NextResponse.json({ error: "Revisa el ambiente de las credenciales de Wompi." }, { status: 503 });
+  const baseUrl = environment.apiUrl;
   const response = await fetch(`${baseUrl}/payment_sources/${subscription.wompi_payment_source_id}/void`, { method: "PUT", headers: { Authorization: `Bearer ${privateKey}` } });
   const wompiPayload = await response.json().catch(() => null) as { error?: { reason?: string; type?: string } } | null;
   if (!response.ok) {
