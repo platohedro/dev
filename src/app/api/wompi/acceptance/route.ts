@@ -1,12 +1,15 @@
 import { NextResponse } from "next/server";
 
+import { wompiEnvironment } from "@/lib/wompi";
+
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   const publicKey = process.env.WOMPI_PUBLIC_KEY;
-  const baseUrl = process.env.WOMPI_API_BASE_URL || "https://api-sandbox.wompi.co/v1";
-  if (!publicKey) return NextResponse.json({ error: "Wompi no está configurado." }, { status: 503 });
+  const environment = wompiEnvironment(publicKey);
+  if (!environment || !publicKey) return NextResponse.json({ error: "Revisa el ambiente de las credenciales de Wompi." }, { status: 503 });
+  const baseUrl = environment.apiUrl;
 
   const response = await fetch(`${baseUrl}/merchants/${encodeURIComponent(publicKey)}`, { cache: "no-store" });
   if (!response.ok) return NextResponse.json({ error: "No fue posible cargar los términos de Wompi." }, { status: 502 });

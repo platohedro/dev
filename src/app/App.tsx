@@ -1,5 +1,6 @@
 "use client";
 
+import { wompiEnvironment } from "@/lib/wompi";
 import { mediaUrl } from "@/lib/media";
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -449,8 +450,8 @@ export default function App({ initialPage = "home" }: { initialPage?: "home" | "
     if (selectedTier >= 0) { setDonationError(t("donate.tiers.paymentPending")); return; }
     const amount = Number(customAmount);
     const number = cardNumber.replace(/\s+/g, "");
-    const apiBase = process.env.NEXT_PUBLIC_WOMPI_API_BASE_URL || "https://api-sandbox.wompi.co/v1";
-    if (!acceptance || !acceptTerms || !acceptPersonalData || !donorName || !donorEmail || !Number.isSafeInteger(amount) || amount < 1_000 || !/^\d{13,19}$/.test(number) || !/^\d{3,4}$/.test(cardCvc) || !/^\d{2}$/.test(cardExpMonth) || !/^\d{2}$/.test(cardExpYear) || !cardHolder.trim()) {
+    const apiBase = wompiEnvironment(acceptance?.publicKey)?.apiUrl;
+    if (!apiBase || !acceptance || !acceptTerms || !acceptPersonalData || !donorName || !donorEmail || !Number.isSafeInteger(amount) || amount < 1_000 || !/^\d{13,19}$/.test(number) || !/^\d{3,4}$/.test(cardCvc) || !/^\d{2}$/.test(cardExpMonth) || !/^\d{2}$/.test(cardExpYear) || !cardHolder.trim()) {
       setDonationError("Completa correctamente los datos de la tarjeta y las autorizaciones.");
       return;
     }

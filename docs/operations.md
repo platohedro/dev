@@ -138,6 +138,8 @@ compuestos y los países. La fuente histórica agrupaba algunos colectivos en un
 sola entrada aunque su contador visual contabilizaba a sus integrantes.
 # Pagos Wompi
 
+En Coolify, configura las cuatro credenciales del mismo comercio y ambiente como variables disponibles en ejecución. La llave pública selecciona la API de Wompi para todas las rutas. Los prefijos `pub_test_` y `pub_prod_` corresponden a sandbox y producción. Tras redesplegar, comprueba que `GET /api/wompi/acceptance` responde 200 y que el prefijo devuelto corresponde al ambiente esperado.
+
 La integración usa Wompi Web Checkout. El servidor crea una orden interna, genera la firma de integridad y redirige a Checkout. La confirmación real ocurre mediante el webhook firmado en `/api/wompi/webhook`; la URL de retorno nunca debe considerarse evidencia suficiente de aprobación.
 
 Variables requeridas por ambiente:
@@ -147,7 +149,6 @@ WOMPI_PUBLIC_KEY=pub_test_...
 WOMPI_PRIVATE_KEY=prv_test_...
 WOMPI_INTEGRITY_SECRET=test_integrity_...
 WOMPI_EVENTS_SECRET=test_events_...
-WOMPI_API_BASE_URL=https://sandbox.wompi.co/v1
 SUPABASE_SERVICE_ROLE_KEY=...
 NEXT_PUBLIC_SITE_URL=https://staging.example.net
 ```

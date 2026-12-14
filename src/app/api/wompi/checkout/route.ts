@@ -3,6 +3,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { isRateLimited } from "@/lib/rate-limit";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
+import { wompiEnvironment } from "@/lib/wompi";
+
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
@@ -28,6 +30,11 @@ export async function POST(request: NextRequest) {
     !(process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY) && "SUPABASE_SECRET_KEY (o SUPABASE_SERVICE_ROLE_KEY)",
   ].filter(Boolean);
   if (missing.length) return NextResponse.json({ error: `Configuración incompleta: faltan ${missing.join(", ")}.` }, { status: 503 });
+
+  const environment = wompiEnvironment(publicKey);
+  if (!environment || !integritySecret?.startsWith(`${environment.mode}_integrity_`)) {
+    return NextResponse.json({ error: "Revisa el ambiente de la llave pública y del secreto de integridad de Wompi." }, { status: 503 });
+  }
 
   let payload: { amount?: unknown; productId?: unknown; items?: unknown; email?: unknown; fullName?: unknown };
   const contentLength = Number(request.headers.get("content-length") ?? 0);
