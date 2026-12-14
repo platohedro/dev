@@ -55,6 +55,8 @@ la aplicación y el despliegue no desactivan la validación de certificados.
 Ejecutar `pnpm test:media` para detectar pérdidas, modificaciones o referencias
 al servidor histórico. Al reemplazar un archivo, actualizar también su registro.
 El CI valida estos recursos y las pruebas de horarios de eventos.
+
+La validación de migraciones desde una base limpia en GitHub Actions usa Supabase CLI 3.6.0. La versión está fijada en `.github/workflows/ci.yml` para que cada ejecución instale la misma CLI.
 Comprobar las imágenes en staging y producción tras cada despliegue.
 No requiere variables nuevas ni migraciones. Los enlaces a perfiles históricos
 siguen dependiendo del archivo; su administrador debe reparar el certificado.
