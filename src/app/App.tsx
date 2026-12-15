@@ -24,6 +24,7 @@ import {
 import { ImageWithFallback } from "@/app/components/figma/ImageWithFallback";
 import { AboutPage } from "@/app/components/AboutPage";
 import { SiteHeader } from "@/app/components/SiteHeader";
+import { PaymentNotice } from "@/app/components/PaymentNotice";
 import { EVENT_TIME_ZONE, type PublicEvent } from "@/lib/events";
 
 const lightLogo = "/logos/ph_blanco.png";
@@ -1175,6 +1176,8 @@ export default function App({ initialPage = "home" }: { initialPage?: "home" | "
                   ))}
                 </div>
               </div>
+
+              <PaymentNotice />
 
               {selectedTier < 0 && donationFrequency !== "one_time" && <div className="mb-6 grid gap-3">
                 <input required value={donorName} onChange={(event) => setDonorName(event.target.value)} placeholder="Nombre completo" className="border border-[#0051A2]/20 bg-white p-3 text-sm text-[#0051A2] placeholder:text-[#0051A2]/50" />

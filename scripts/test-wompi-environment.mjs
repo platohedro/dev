@@ -11,3 +11,8 @@ for (const key of [undefined, "", "prv_prod_example", "pub_test_", " pub_prod_ex
 const acceptanceRoute = readFileSync(new URL("../src/app/api/wompi/acceptance/route.ts", import.meta.url), "utf8");
 assert.match(acceptanceRoute, /\/merchants\/info`/);
 assert.match(acceptanceRoute, /"x-merchant-public-key": publicKey/);
+
+for (const locale of ["es", "en"]) {
+  const messages = JSON.parse(readFileSync(new URL(`../src/i18n/locales/${locale}.json`, import.meta.url), "utf8"));
+  assert.match(messages.paymentNotice, /Bancolombia/);
+}
