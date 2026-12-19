@@ -1,0 +1,21 @@
+import assert from "node:assert/strict";
+import { getDonationQuote, subscriptionAmount } from "../src/lib/donation-exchange.ts";
+
+const now = new Date("2026-12-19T15:00:00Z");
+const row = { valor: "4321.25", unidad: "COP", vigenciadesde: "2026-12-19T00:00:00.000", vigenciahasta: "2026-12-21T00:00:00.000" };
+const provider = async () => Response.json([row]);
+const quote = await getDonationQuote(5, provider, now);
+assert.equal(quote.amountCop, 21606);
+assert.equal(quote.rate, 4321.25);
+for (const usd of [3, 5, 10, 20, 70]) assert.equal((await getDonationQuote(usd, provider, now)).amountCop, Math.round(usd * 4321.25));
+await assert.rejects(getDonationQuote(4, provider, now));
+await assert.rejects(getDonationQuote(5, async () => Response.json([]), now));
+await assert.rejects(getDonationQuote(5, async () => Response.json([{ ...row, valor: "NaN" }]), now));
+await assert.rejects(getDonationQuote(5, provider, new Date("2026-12-22T05:00:00Z")));
+await assert.rejects(getDonationQuote(5, provider, new Date("2026-12-19T04:59:59Z")));
+assert.equal((await getDonationQuote(5, provider, new Date("2026-12-22T04:59:59Z"))).amountCop, 21606);
+await assert.rejects(getDonationQuote(5, async () => new Response("", { status: 503 }), now));
+assert.equal(await subscriptionAmount({ amount_cop: 12345, amount_usd: null }, () => { throw Error("COP must not fetch FX"); }), 12345);
+assert.equal(await subscriptionAmount({ amount_cop: 20000, amount_usd: 5 }, () => getDonationQuote(5, provider, now)), 21606);
+assert.equal(await subscriptionAmount({ amount_cop: 21606, amount_usd: 5 }, () => getDonationQuote(5, async () => Response.json([{ ...row, valor: "4000" }]), now)), 20000);
+console.log("Donation exchange tests passed");
