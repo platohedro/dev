@@ -1,6 +1,7 @@
 "use client";
 
 import { wompiEnvironment } from "@/lib/wompi";
+import { DONATION_USD_PLANS, type DonationQuote } from "@/lib/donation-exchange";
 import { mediaUrl } from "@/lib/media";
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
@@ -311,14 +312,31 @@ export default function App({ initialPage = "home" }: { initialPage?: "home" | "
   const [donateStep, setDonateStep] = useState(1);
   const [isCreatingCheckout, setIsCreatingCheckout] = useState(false);
   const [donationError, setDonationError] = useState("");
+  const [donationQuote, setDonationQuote] = useState<DonationQuote | null>(null);
+  const [quoteError, setQuoteError] = useState("");
+  const [quoteRevision, setQuoteRevision] = useState(0);
+  const [acceptVariableAmount, setAcceptVariableAmount] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [publishedEvents, setPublishedEvents] = useState<PublicEvent[]>([]);
   const [publishedProducts, setPublishedProducts] = useState<Array<{ id: string; slug: string; name: string; image_url: string | null; price_cop: number }>>([]);
 
   useEffect(() => {
-    if (selectedTier >= 0 || donationFrequency === "one_time") { setAcceptance(null); return; }
+    if (donationFrequency === "one_time") { setAcceptance(null); return; }
     fetch("/api/wompi/acceptance").then((response) => response.ok ? response.json() : Promise.reject(new Error("No fue posible cargar los términos de Wompi."))).then(setAcceptance).catch((error) => setDonationError(error instanceof Error ? error.message : "No fue posible cargar los términos de Wompi."));
   }, [donationFrequency, selectedTier]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setDonationQuote(null);
+    setQuoteError("");
+    setAcceptVariableAmount(false);
+    if (selectedTier < 0) return;
+    fetch(`/api/donations/quote?usd=${DONATION_USD_PLANS[selectedTier]}`, { signal: controller.signal, cache: "no-store" })
+      .then(async (response) => { const data = await response.json(); if (!response.ok) throw new Error(data.error); return data as DonationQuote; })
+      .then(setDonationQuote)
+      .catch(() => { if (!controller.signal.aborted) setQuoteError("No fue posible consultar la TRM vigente. Vuelve a seleccionar el plan para reintentar."); });
+    return () => controller.abort();
+  }, [selectedTier, quoteRevision]);
 
   const quotes = t("testimonials.quotes", { returnObjects: true }) as Array<{ text: string; author: string; role: string }>;
   const programsData = programs.map((prog) => ({
@@ -448,8 +466,9 @@ export default function App({ initialPage = "home" }: { initialPage?: "home" | "
 
   const startRecurringDonation = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (selectedTier >= 0) { setDonationError(t("donate.tiers.paymentPending")); return; }
-    const amount = Number(customAmount);
+    const isUsdPlan = selectedTier >= 0;
+    if (isUsdPlan && (!donationQuote || donationQuote.amountUsd !== DONATION_USD_PLANS[selectedTier] || !acceptVariableAmount)) { setDonationError("Confirma el monto variable en COP antes de continuar."); return; }
+    const amount = isUsdPlan ? donationQuote!.amountCop : Number(customAmount);
     const number = cardNumber.replace(/\s+/g, "");
     const apiBase = wompiEnvironment(acceptance?.publicKey)?.apiUrl;
     if (!apiBase || !acceptance || !acceptTerms || !acceptPersonalData || !donorName || !donorEmail || !Number.isSafeInteger(amount) || amount < 1_000 || !/^\d{13,19}$/.test(number) || !/^\d{3,4}$/.test(cardCvc) || !/^\d{2}$/.test(cardExpMonth) || !/^\d{2}$/.test(cardExpYear) || !cardHolder.trim()) {
@@ -460,6 +479,16 @@ export default function App({ initialPage = "home" }: { initialPage?: "home" | "
     setDonationError("");
     setIsCreatingCheckout(true);
     try {
+      if (isUsdPlan) {
+        const response = await fetch(`/api/donations/quote?usd=${DONATION_USD_PLANS[selectedTier]}`, { cache: "no-store" });
+        const currentQuote = await response.json();
+        if (!response.ok) throw new Error(currentQuote.error || "No hay una TRM vigente disponible.");
+        if (currentQuote.amountCop !== amount) {
+          setDonationQuote(currentQuote);
+          setAcceptVariableAmount(false);
+          throw new Error("La TRM cambió. Confirma el nuevo monto antes de continuar.");
+        }
+      }
       const tokenResponse = await fetch(`${apiBase}/tokens/cards`, {
         method: "POST",
         headers: { Authorization: `Bearer ${acceptance.publicKey}`, "Content-Type": "application/json" },
@@ -480,6 +509,7 @@ export default function App({ initialPage = "home" }: { initialPage?: "home" | "
         fullName: donorName,
         acceptance_token: acceptance.acceptance.acceptance_token,
         accept_personal_auth: acceptance.personalAuth.acceptance_token,
+        ...(isUsdPlan ? { amount_usd: String(DONATION_USD_PLANS[selectedTier]), accept_variable_amount: "true" } : {}),
       };
       Object.entries(fields).forEach(([name, value]) => {
         const input = document.createElement("input");
@@ -1121,7 +1151,7 @@ export default function App({ initialPage = "home" }: { initialPage?: "home" | "
                 {donateTiersData.map((tier, i) => (
                   <button
                     key={tier.label}
-                    onClick={() => { setSelectedTier(i); setCustomAmount(""); setDonationFrequency("monthly"); setDonationError(""); }}
+                    onClick={() => { setSelectedTier(i); setQuoteRevision((value) => value + 1); setCustomAmount(""); setDonationFrequency("monthly"); setDonationError(""); }}
                     className="text-left p-4 border transition-all duration-200"
                     style={{
                       borderColor: selectedTier === i ? "#d4f500" : "rgba(212,245,0,0.12)",
@@ -1134,7 +1164,13 @@ export default function App({ initialPage = "home" }: { initialPage?: "home" | "
                 ))}
               </div>
 
-              {selectedTier >= 0 && <p role="status" className="mb-6 text-sm text-muted-foreground">{t("donate.tiers.paymentPending")}</p>}
+              {selectedTier >= 0 && <div role="status" className="mb-6 text-sm text-muted-foreground">
+                {donationQuote && donationQuote.amountUsd === DONATION_USD_PLANS[selectedTier] ? <>
+                  <p>Primer cobro: <strong>{donationQuote.amountCop.toLocaleString("es-CO")} COP</strong>.</p>
+                  <p>TRM: {donationQuote.rate.toLocaleString("es-CO")} COP por USD. Vigencia: {donationQuote.validFrom} a {donationQuote.validUntil}.</p>
+                  <p>El valor en COP se recalcula con la TRM vigente antes de cada cobro mensual. Se redondea al peso más cercano.</p>
+                </> : <p>{quoteError || "Consultando la TRM vigente…"}</p>}
+              </div>}
 
               <div className="mb-6">
                 <label className="block text-xs text-muted-foreground mb-2" style={{ fontFamily: "'DM Mono', monospace" }}>
@@ -1179,9 +1215,10 @@ export default function App({ initialPage = "home" }: { initialPage?: "home" | "
 
               <PaymentNotice />
 
-              {selectedTier < 0 && donationFrequency !== "one_time" && <div className="mb-6 grid gap-3">
+              {donationFrequency !== "one_time" && <div className="mb-6 grid gap-3">
                 <input required value={donorName} onChange={(event) => setDonorName(event.target.value)} placeholder="Nombre completo" className="border border-[#0051A2]/20 bg-white p-3 text-sm text-[#0051A2] placeholder:text-[#0051A2]/50" />
                 <input required type="email" value={donorEmail} onChange={(event) => setDonorEmail(event.target.value)} placeholder="Correo electrónico" className="border border-[#0051A2]/20 bg-white p-3 text-sm text-[#0051A2] placeholder:text-[#0051A2]/50" />
+                {selectedTier >= 0 && <label className="text-xs text-[#0051A2]/80"><input type="checkbox" checked={acceptVariableAmount} onChange={(event) => setAcceptVariableAmount(event.target.checked)} disabled={!donationQuote} className="mr-2" />Autorizo el cobro mensual de {DONATION_USD_PLANS[selectedTier]} USD convertido a COP con la TRM vigente en cada cobro; el monto en pesos puede variar.</label>}
                 {acceptance && <div className="grid gap-2 text-xs text-[#0051A2]/80"><label><input type="checkbox" checked={acceptTerms} onChange={(event) => setAcceptTerms(event.target.checked)} className="mr-2" />Acepto los <a className="underline" target="_blank" rel="noreferrer" href={acceptance.acceptance.permalink}>términos de Wompi</a>.</label><label><input type="checkbox" checked={acceptPersonalData} onChange={(event) => setAcceptPersonalData(event.target.checked)} className="mr-2" />Acepto la <a className="underline" target="_blank" rel="noreferrer" href={acceptance.personalAuth.permalink}>autorización de datos personales</a>.</label></div>}
                 {acceptance && acceptTerms && acceptPersonalData && <form onSubmit={startRecurringDonation} className="grid gap-3 border border-[#0051A2]/20 p-4">
                   <div className="flex items-center justify-between border border-[#0051A2]/20 bg-[#0051A2]/5 px-3 py-3">
@@ -1206,7 +1243,7 @@ export default function App({ initialPage = "home" }: { initialPage?: "home" | "
                       <input required inputMode="numeric" autoComplete="cc-csc" value={cardCvc} onChange={(event) => setCardCvc(event.target.value.replace(/\D/g, "").slice(0, 4))} placeholder="123" className="border border-[#0051A2]/20 bg-white p-3 text-sm text-[#0051A2] placeholder:text-[#0051A2]/50" />
                     </label>
                   </div>
-                  <button type="submit" disabled={isCreatingCheckout} className="w-full bg-primary px-4 py-3 font-bold text-primary-foreground disabled:cursor-wait disabled:opacity-70">
+                  <button type="submit" disabled={isCreatingCheckout || (selectedTier >= 0 && (!donationQuote || !acceptVariableAmount))} className="w-full bg-primary px-4 py-3 font-bold text-primary-foreground disabled:cursor-wait disabled:opacity-70">
                     {isCreatingCheckout ? "Conectando con Wompi…" : `Activar aporte ${donationFrequency === "monthly" ? "mensual" : "anual"}`}
                   </button>
                 </form>}

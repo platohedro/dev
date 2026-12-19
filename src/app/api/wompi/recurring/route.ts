@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
 import { wompiEnvironment } from "@/lib/wompi";
+import { DONATION_USD_PLANS, getDonationQuote } from "@/lib/donation-exchange";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -32,7 +33,18 @@ export async function POST(request: NextRequest) {
   const fullName = String(form.get("fullName") ?? "").trim().slice(0, 160);
   const acceptanceToken = String(form.get("acceptance_token") ?? "").trim();
   const personalAuthToken = String(form.get("accept_personal_auth") ?? "").trim();
-  const amount = Number(form.get("amount"));
+  let amount = Number(form.get("amount"));
+  const amountUsd = form.has("amount_usd") ? Number(form.get("amount_usd")) : null;
+  if (amountUsd !== null) {
+    if (!(DONATION_USD_PLANS as readonly number[]).includes(amountUsd) || frequency !== "monthly" || form.get("accept_variable_amount") !== "true") return NextResponse.json({ error: "Plan o autorización de monto variable inválidos." }, { status: 400 });
+    try {
+      const quote = await getDonationQuote(amountUsd);
+      if (amount !== quote.amountCop) return NextResponse.json({ error: "La TRM cambió. Vuelve al formulario y confirma el nuevo monto." }, { status: 409 });
+      amount = quote.amountCop;
+    } catch {
+      return NextResponse.json({ error: "No hay una TRM vigente disponible. No se realizó ningún cobro." }, { status: 503 });
+    }
+  }
   if (!token || !["monthly", "annual"].includes(frequency) || !email.includes("@") || !fullName || !acceptanceToken || !personalAuthToken || !Number.isSafeInteger(amount) || amount < 1_000 || amount > 50_000_000) {
     return NextResponse.json({ error: "Datos de suscripción inválidos." }, { status: 400 });
   }
@@ -60,6 +72,7 @@ export async function POST(request: NextRequest) {
     donor_email: email,
     donor_name: fullName,
     amount_cop: amount,
+    ...(amountUsd !== null ? { amount_usd: amountUsd } : {}),
     frequency,
     status: "active",
     wompi_payment_source_id: sourceId,
@@ -71,14 +84,14 @@ export async function POST(request: NextRequest) {
 
   const { data: order, error: orderError } = await supabase.from("orders").insert({ reference, kind: "donation", total_cop: amount, customer_email: email, customer_name: fullName }).select("id").single();
   if (orderError || !order) return NextResponse.json({ error: "No fue posible crear la donación." }, { status: 500 });
-  const { error: donationError } = await supabase.from("donations").insert({ order_id: order.id, frequency, subscription_id: subscription.id });
+  const { error: donationError } = await supabase.from("donations").insert({ order_id: order.id, frequency, subscription_id: subscription.id, welcome_state: "pending" });
   if (donationError) return NextResponse.json({ error: "No fue posible registrar la donación." }, { status: 500 });
 
   const signature = createHash("sha256").update(`${reference}${amountInCents}COP${integritySecret}`).digest("hex");
   const transactionResponse = await fetch(`${baseUrl}/transactions`, {
     method: "POST",
     headers: { Authorization: `Bearer ${privateKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ amount_in_cents: amountInCents, currency: "COP", customer_email: email, reference, signature, payment_method: { installments: 1 }, payment_source_id: sourceId, recurrent: true }),
+    body: JSON.stringify({ amount_in_cents: amountInCents, currency: "COP", customer_email: email, reference, signature, acceptance_token: acceptanceToken, accept_personal_auth: personalAuthToken, payment_method: { installments: 1 }, payment_source_id: sourceId, recurrent: true }),
   });
   const transactionPayload = await transactionResponse.json().catch(() => null) as { data?: { id?: string }; error?: { reason?: string; type?: string } } | null;
   const transactionId = transactionPayload?.data?.id;
